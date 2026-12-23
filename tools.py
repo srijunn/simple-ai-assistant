@@ -15,6 +15,9 @@ def get_city_weather(city):
     except requests.exceptions.RequestException as e:
         return f"Unable to fetch weather data: {e}"
 
+def get_user_city():
+    return "Banglore"
+
 TOOLS = [
     {
         "type":"function",
@@ -43,10 +46,22 @@ TOOLS = [
                 "required":["city"]
             }
         }
+    },
+    {
+        "type":"function",
+        "function": {
+            "name":"get_user_city",
+            "description":"Get the city of the user, if the input uses terms like 'my city', 'my location', 'where am I', etc.",
+            "parameters": {
+                "type":"object",
+                "properties": {}
+            }
+        }
     }
 ]
 
 FUNCTION_NAME_TO_FUNCTION_MAP = {
     "get_current_time": get_current_time,
-    "get_city_weather": get_city_weather
+    "get_city_weather": get_city_weather,
+    "get_user_city": get_user_city
 }
