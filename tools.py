@@ -83,3 +83,4 @@ def run_tool(tool_call):
         result = f"Error while executing '{func_name}': {e}"
 
     log(f"   -> {result}")
+    return result
