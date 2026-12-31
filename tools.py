@@ -1,9 +1,9 @@
-from datetime import datetime
+import os
 import json
-
 import requests
 
 from Utilities.utilities import log
+from datetime import datetime
 
 def get_current_time():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -19,7 +19,7 @@ def get_city_weather(city):
         return f"Unable to fetch weather data: {e}"
 
 def get_user_city():
-    return "Bangalore"
+    return os.getenv("USER_CITY")
 
 TOOLS = [
     {
